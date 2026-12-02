@@ -1,0 +1,96 @@
+#
+# Apaxy by @adamwhitcroft
+#
+# For a full breakdown of the mod_autoindex module:
+# http://apache.org/docs/2.2/mod/mod_autoindex.html
+#
+
+	# ENABLE INDEXING
+	Options +Indexes
+
+	# INDEX OPTIONS
+	IndexOptions +Charset=UTF-8 +FancyIndexing +IgnoreCase +FoldersFirst +XHTML +HTMLTable +SuppressRules +SuppressDescription +NameWidth=* +IconsAreLinks +SuppressHTMLPreamble
+	IndexOrderDefault Descending Name
+
+    # META VIEWPORT
+    IndexHeadInsert "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+
+	# HIDE /theme DIRECTORY
+	IndexIgnore .htaccess /theme footer.html header.html License.md /bootstrap
+
+#
+# GENERAL ICONS (BLANK, DIRECTORY, PARENT DIRECTORY)
+#
+
+#
+# Replace wp-content/uploads/ftp with your directory URL eg:
+# If your directory is http://mywebsite.com/share/
+# you would change to:
+#
+# AddIcon /share/wp-content/uploads/ftp/theme/icons/blank.png ^^BLANKICON^^
+#
+
+	AddIcon /wp-content/uploads/ftp/theme/icons/blank.png ^^BLANKICON^^
+	AddIcon /wp-content/uploads/ftp/theme/icons/folder.png ^^DIRECTORY^^
+	AddIcon /wp-content/uploads/ftp/theme/icons/folder-home.png ..
+
+#
+# EXTENSION SPECIFIC ICONS
+#
+
+	AddIcon /wp-content/uploads/ftp/theme/icons/archive.png .7z .bz2 .cab .gz .tar
+	AddIcon /wp-content/uploads/ftp/theme/icons/audio.png .aac .aif .aifc .aiff .ape .au .flac .iff .m4a .mid .mp3 .mpa .ra .wav .wma .f4a .f4b .oga .ogg .xm .it .s3m .mod
+	AddIcon /wp-content/uploads/ftp/theme/icons/bin.png .bin .hex
+	AddIcon /wp-content/uploads/ftp/theme/icons/bmp.png .bmp
+	AddIcon /wp-content/uploads/ftp/theme/icons/c.png .c
+	AddIcon /wp-content/uploads/ftp/theme/icons/calc.png .xlsx .xlsm .xltx .xltm .xlam .xlr .xls .csv
+	AddIcon /wp-content/uploads/ftp/theme/icons/cpp.png .cpp
+	AddIcon /wp-content/uploads/ftp/theme/icons/css.png .css .sass .scss
+	AddIcon /wp-content/uploads/ftp/theme/icons/deb.png .deb
+	AddIcon /wp-content/uploads/ftp/theme/icons/doc.png .doc .docx .docm .dot .dotx .dotm .log .msg .odt .pages .rtf .tex .wpd .wps
+	AddIcon /wp-content/uploads/ftp/theme/icons/draw.png .svg .svgz
+	AddIcon /wp-content/uploads/ftp/theme/icons/eps.png .ai .eps
+	AddIcon /wp-content/uploads/ftp/theme/icons/exe.png .exe
+	AddIcon /wp-content/uploads/ftp/theme/icons/gif.png .gif
+	AddIcon /wp-content/uploads/ftp/theme/icons/h.png .h
+	AddIcon /wp-content/uploads/ftp/theme/icons/html.png .html .xhtml .shtml .htm .URL .url
+	AddIcon /wp-content/uploads/ftp/theme/icons/ico.png .ico
+	AddIcon /wp-content/uploads/ftp/theme/icons/java.png .jar
+	AddIcon /wp-content/uploads/ftp/theme/icons/jpg.png .jpg .jpeg .jpe
+	AddIcon /wp-content/uploads/ftp/theme/icons/js.png .js .json
+	AddIcon /wp-content/uploads/ftp/theme/icons/markdown.png .md
+	AddIcon /wp-content/uploads/ftp/theme/icons/package.png .pkg .dmg
+	AddIcon /wp-content/uploads/ftp/theme/icons/pdf.png .pdf
+	AddIcon /wp-content/uploads/ftp/theme/icons/php.png .php .phtml
+	AddIcon /wp-content/uploads/ftp/theme/icons/playlist.png .m3u .m3u8 .pls .pls8
+	AddIcon /wp-content/uploads/ftp/theme/icons/png.png .png
+	AddIcon /wp-content/uploads/ftp/theme/icons/ps.png .ps
+	AddIcon /wp-content/uploads/ftp/theme/icons/psd.png .psd
+	AddIcon /wp-content/uploads/ftp/theme/icons/py.png .py
+	AddIcon /wp-content/uploads/ftp/theme/icons/rar.png .rar
+	AddIcon /wp-content/uploads/ftp/theme/icons/rb.png .rb
+	AddIcon /wp-content/uploads/ftp/theme/icons/rpm.png .rpm
+	AddIcon /wp-content/uploads/ftp/theme/icons/rss.png .rss
+	AddIcon /wp-content/uploads/ftp/theme/icons/script.png .bat .cmd .sh
+	AddIcon /wp-content/uploads/ftp/theme/icons/sql.png .sql
+	AddIcon /wp-content/uploads/ftp/theme/icons/tiff.png .tiff .tif
+	AddIcon /wp-content/uploads/ftp/theme/icons/text.png .txt .nfo
+	AddIcon /wp-content/uploads/ftp/theme/icons/video.png .asf .asx .avi .flv .mkv .mov .mp4 .mpg .rm .srt .swf .vob .wmv .m4v .f4v .f4p .ogv
+	AddIcon /wp-content/uploads/ftp/theme/icons/xml.png .xml
+	AddIcon /wp-content/uploads/ftp/theme/icons/zip.png .zip
+	DefaultIcon /wp-content/uploads/ftp/theme/icons/default.png
+
+#
+# THEME FILES
+#
+
+	HeaderName /wp-content/uploads/ftp/theme/header.html
+	ReadmeName /wp-content/uploads/ftp/theme/footer.html
+	IndexStyleSheet "/wp-content/uploads/ftp/theme/style.css"
+
+
+## Added by Paul
+<FilesMatch "\.(mov|mp3|pdf)$">
+	ForceType application/octet-stream
+    Header set Content-Disposition attachment
+</FilesMatch>
